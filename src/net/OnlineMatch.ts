@@ -92,6 +92,24 @@ const POS_DELAY_HARD_MAX = 200;
 const POS_EXTRAPOLATE = 200;
 /** 位置缓冲保留时长 */
 const POS_KEEP = 1500;
+/**
+ * 复活守卫：窗口内只采信"出生点附近"的位置样本（px 半径）。
+ *
+ * 为什么需要：服务端 `respawn` 一到，接收端就把远端玩家瞬移到出生点并清空插值缓冲，
+ * 但**死者自己的客户端此时还没收到这条消息**（差一个单程延迟），它仍在用"死亡点"
+ * 上报 `pos`。这些在途样本随后到达，会把刚清空的缓冲重新灌成死亡点 → 观察者看到
+ * 火柴人从死亡点快速滑到出生点。出生点半径内才算数即可把这些样本挡掉。
+ */
+const RESPAWN_GUARD_RADIUS = 120;
+/** 复活守卫生效时长（ms）；每丢弃一个"远处"样本就顺延，直到拿到出生点附近的样本 */
+const RESPAWN_GUARD_MS = 600;
+/**
+ * 复活守卫的硬上限（ms）：顺延不能无限续。
+ *
+ * 万一玩家复活后**真的**被炸飞出去（样本都很远），守卫最多挡这么久就放行，
+ * 宁可偶发一次瞬移，也不能把人钉在出生点。
+ */
+const RESPAWN_GUARD_MAX = 1500;
 /** Matter 的 1 秒 = 60 步（速度单位是 px/step） */
 const STEPS_PER_SEC = 60;
 
@@ -210,6 +228,11 @@ export class OnlineMatch {
   // ---- 客户端：远端玩家位置缓冲（每人一份，各自自适应延迟）----
   private readonly posStreams = new Map<number, PosStream>();
   private readonly lastRemoteAt = new Map<number, { x: number; y: number }>();
+  /** netId → 复活瞬移守卫（窗口内丢弃远离出生点的旧位置样本，见 RESPAWN_GUARD_RADIUS） */
+  private readonly respawnGuard = new Map<
+    number,
+    { x: number; y: number; until: number; cap: number }
+  >();
 
   // ---- 世界快照插值缓冲 ----
   private readonly snapStream: SnapStream = { samples: [], delay: POS_DELAY_INIT };
@@ -247,6 +270,8 @@ export class OnlineMatch {
     hitPreviews: 0,
     /** 远端位置缓冲"饿死"（需要外推）的次数：持续增长说明延迟不够 */
     starves: 0,
+    /** 复活后丢弃的"死亡点在途样本"个数（>0 说明守卫生效了） */
+    respawnDrops: 0,
     /** 最近一次"帧内异常"（表现层抛错但不该拖垮网络，见 GameScene.updateOnline） */
     lastError: '',
     drops: 0,
@@ -341,6 +366,7 @@ export class OnlineMatch {
       snapGaps: this.stats.snapGaps,
       interpDelay: this.stats.interpDelay,
       starves: this.stats.starves,
+      respawnDrops: this.stats.respawnDrops,
       lastError: this.stats.lastError,
       hitPreviews: this.stats.hitPreviews,
       remoteMaxStep: this.stats.remoteMaxStep,
@@ -529,6 +555,25 @@ export class OnlineMatch {
     const now = performance.now();
     for (const s of list) {
       if (s.id === this.localNetId) continue;
+      // 复活守卫：刚收到 respawn 的这段时间里，死者客户端的在途样本还带着死亡点坐标，
+      // 直接丢掉；只认出生点附近的样本（= 真复活之后发出的那条）。
+      const guard = this.respawnGuard.get(s.id);
+      if (guard) {
+        if (now > guard.until) {
+          this.respawnGuard.delete(s.id);
+        } else if (Math.hypot(s.x - guard.x, s.y - guard.y) > RESPAWN_GUARD_RADIUS) {
+          this.respawnGuard.set(s.id, {
+            x: guard.x,
+            y: guard.y,
+            until: Math.min(guard.cap, now + RESPAWN_GUARD_MS),
+            cap: guard.cap,
+          });
+          this.stats.respawnDrops++;
+          continue;
+        } else {
+          this.respawnGuard.delete(s.id);
+        }
+      }
       let stream = this.posStreams.get(s.id);
       if (!stream) {
         stream = {
@@ -997,13 +1042,24 @@ export class OnlineMatch {
   /**
    * 服务端指定复活：把玩家瞬移到服务端给的出生点并恢复满血（装备在死亡时已经掉光了）。
    *
-   * 远端玩家必须清掉位置插值样本，否则会从“死亡点”滑行到“出生点”。
+   * 远端玩家必须清掉位置插值样本，否则会从"死亡点"滑行到"出生点"。
+   * 光清缓冲还不够：死者客户端在收到 respawn 之前仍在用死亡点上报位置，
+   * 那些在途样本会重新灌满缓冲 —— 所以再挂一个复活守卫把远处的样本丢掉。
    */
   private applyRespawn(msg: ServerMsg & { t: 'respawn' }): void {
     const player = this.deps.players.get(msg.id);
     if (!player) return;
     this.posStreams.delete(msg.id);
     this.lastRemoteAt.delete(msg.id);
+    if (msg.id !== this.localNetId) {
+      const now = performance.now();
+      this.respawnGuard.set(msg.id, {
+        x: msg.x,
+        y: msg.y,
+        until: now + RESPAWN_GUARD_MS,
+        cap: now + RESPAWN_GUARD_MAX,
+      });
+    }
     player.netRespawn(msg.x, msg.y);
     this.applyLives(player, msg.lives, msg.revives, 0);
   }
@@ -1212,6 +1268,7 @@ export class OnlineMatch {
     this.remote.delete(netId);
     this.posStreams.delete(netId);
     this.lastRemoteAt.delete(netId);
+    this.respawnGuard.delete(netId);
     this.entityToNet.delete(player.id);
     this.deps.kills.delete(player.id);
     this.deps.lives.delete(player.id);

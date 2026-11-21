@@ -3,7 +3,7 @@ import { Entity } from '../core/Entity';
 import type { InputCommand } from '../core/InputCommand';
 import { StickmanRenderer } from '../render/StickmanRenderer';
 import { TEXT_RESOLUTION } from '../config/display';
-import { WORLD_GRAVITY_Y } from '../config/physics';
+import { JUMP_EFFECTIVE_GRAVITY, WORLD_GRAVITY_Y } from '../config/physics';
 import type { StickmanPose } from '../render/StickmanRenderer';
 import { GameFeel } from '../feel/GameFeel';
 import { COLLISION_CATEGORY, PLAYER_MASK_ALL } from '../core/CollisionCategories';
@@ -11,7 +11,7 @@ import { emptyInput } from '../core/InputCommand';
 import { Health } from './Health';
 import type { DamageInfo } from '../combat/DamageInfo';
 import { getWeapon } from '../combat/WeaponFormat';
-import { parseColor } from '../config/materials';
+import { getMaterial, parseColor } from '../config/materials';
 import type { HeldWeapon } from '../combat/WeaponFormat';
 import type { SuperModeConfig } from '../combat/WeaponFormat';
 import { drawHeldWeapon, drawWeaponGlow } from '../render/WeaponRenderer';
@@ -144,8 +144,16 @@ export class Player extends Entity {
   backward = false;
   /** 本段空中见过的最大下落速度（落地时用于算摔落伤害） */
   private fallSpeedSeen = 0;
+  /** 本段下落开始时的身体中心 y，用于按实际落差计算弹性反弹高度 */
+  private airborneStartY: number | null = null;
+  /** 脚下探针当前命中的刚体；用于在 Matter collision 事件前预判弹性落地 */
+  private groundProbeBody: MatterJS.BodyType | null = null;
   /** 最近一次落地的下落速度（调试/测试用） */
   lastLandingSpeed = 0;
+  /** 碰到有弹性材质后，等待 collisionactive 在求解后施加反弹速度 */
+  private pendingElasticBounce: { bodyId: number; speed: number; height: number; elasticity: number } | null = null;
+  /** 本次落地是否由弹性材质弹起；弹起落地不结算摔落伤害 */
+  private elasticBounceThisLanding = false;
 
   // ---- 生命值 ----
   /** 护盾上限（防弹衣/超级战士共用同一个上限） */
@@ -377,9 +385,18 @@ export class Player extends Entity {
     this.body = playerBody.body;
 
     // 监听碰撞，缓存地面法线（用于斜面脚底贴合）
+    scene.matter.world.on('collisionstart', this.handleCollisionStart, this);
     scene.matter.world.on('collisionactive', this.handleCollisionActive, this);
+    scene.matter.world.on(Phaser.Physics.Matter.Events.BEFORE_UPDATE, this.applyFallGravity, this);
 
     this.draw();
+  }
+
+  /** 每个 Matter 步只加一次下落重力，避免高刷新率下多个场景帧把力累加到一步。 */
+  private applyFallGravity(): void {
+    if (this.remoteDriven || this.body.velocity.y <= 0) return;
+    const extraGravityRatio = WORLD_GRAVITY_Y * 0.001 * (PLAYER_CONFIG.fallGravityMultiplier - 1);
+    this.body.force.y += this.body.mass * extraGravityRatio;
   }
 
   get isGrounded(): boolean {
@@ -908,6 +925,11 @@ export class Player extends Entity {
     this.hitTilt = 0;
     this.recoilClimbDeg = 0;
     this.visual.setAlpha(1);
+    this.fallSpeedSeen = 0;
+    this.airborneStartY = null;
+    this.groundProbeBody = null;
+    this.pendingElasticBounce = null;
+    this.elasticBounceThisLanding = false;
     this.scene.events.emit('player-respawn', this);
   }
 
@@ -1098,6 +1120,18 @@ export class Player extends Entity {
 
     // 射线着地检测（先于跳跃判定，保证当帧状态最新）
     this.updateRayGrounded();
+    // Matter 的 collisionstart 在场景 update 之后才触发；先用脚下探针识别
+    // 弹性材质，避免落地伤害在碰撞事件设置 bounce 标记前已经结算。
+    this.prepareElasticBounceFromGroundProbe(wasGrounded);
+    // 起跳/走下平台后记录本段下落起点；初始生成点离地时也有兜底记录。
+    if (!this.isGrounded && (wasGrounded || this.airborneStartY === null)) {
+      this.airborneStartY = this.container.y;
+    }
+    // 反弹后的刚体离开接触面后，当前落地标记必须清掉，
+    // 否则下一次落到普通材质时会被错误地免除摔落伤害。
+    if (this.elasticBounceThisLanding && !this.isGrounded && !this.pendingElasticBounce) {
+      this.elasticBounceThisLanding = false;
+    }
 
     // ===== 跳跃手感计时器 =====
     this.jumpLockout = Math.max(0, this.jumpLockout - dt);
@@ -1142,6 +1176,7 @@ export class Player extends Entity {
     // ===== 跳跃求解：缓冲 + 土狼时间同时满足才跳（一起消耗，防二段跳）=====
     if (this.jumpBufferTimer > 0 && this.coyoteTimer > 0) {
       this.container.setVelocityY(PLAYER_CONFIG.jumpVelocity * this.buffJumpMul);
+      this.airborneStartY = this.container.y;
       this.jumpBufferTimer = 0;
       this.coyoteTimer = 0;
       this.jumpLockout = PLAYER_CONFIG.jumpLockout;
@@ -1154,11 +1189,6 @@ export class Player extends Entity {
     // ===== 垂直方向：最小干预（每帧强行改 vy 会破坏 Matter 碰撞平衡）=====
     if (this.body.velocity.y > PLAYER_CONFIG.maxFallSpeed) {
       this.container.setVelocityY(PLAYER_CONFIG.maxFallSpeed);
-    }
-    // 非对称重力：下落时用 force 施加额外重力（交给引擎积分）
-    if (this.body.velocity.y > 0) {
-      const extraGravityRatio = WORLD_GRAVITY_Y * 0.001 * (PLAYER_CONFIG.fallGravityMultiplier - 1);
-      this.body.force.y += this.body.mass * extraGravityRatio;
     }
 
     // ===== 反弹抑制：着地后向上速度归零（避免在铁球/弹性物体上反复弹跳）=====
@@ -1192,25 +1222,83 @@ export class Player extends Entity {
     this.draw();
   }
 
-  /** 缓存地面法线：斜面时用它算左右脚高度差，让脚底贴合斜面 */
+  /**
+   * 碰撞开始时记录落地材质和入射速度。
+   *
+   * collisionstart 发生在 Matter 求解前，此时还能拿到真正的下落速度；
+   * 反弹则延迟到 collisionactive（求解后）设置，避免被本次碰撞求解覆盖。
+   */
+  private handleCollisionStart(event: Phaser.Physics.Matter.Events.CollisionStartEvent): void {
+    if (this.remoteDriven || this.health.isDead) return;
+    for (const pair of event.pairs) {
+      if (pair.bodyA !== this.body && pair.bodyB !== this.body) continue;
+      const normal = pair.collision?.normal;
+      if (!normal) continue;
+
+      // Matter 的法线方向取决于 pair 中玩家位于 bodyA 还是 bodyB；
+      // 统一转换为“从接触物体朝玩家”的法线。不要无条件翻转，
+      // 否则从下方顶到平台时会被误当成从上方落地。
+      const nx = pair.bodyA === this.body ? normal.x : -normal.x;
+      const ny = pair.bodyA === this.body ? normal.y : -normal.y;
+      if (ny >= 0 || Math.abs(ny) <= Math.abs(nx) * 1.2) continue;
+
+      const other = pair.bodyA === this.body ? pair.bodyB : pair.bodyA;
+      const parent = other.parent && other.parent !== other ? other.parent : other;
+      const materialId = (parent.plugin as { materialId?: unknown } | undefined)?.materialId;
+      if (typeof materialId !== 'string') continue;
+      const elasticity = getMaterial(materialId)?.elasticity ?? 0;
+      if (elasticity <= 0) continue;
+
+      const incomingSpeed = Math.max(this.body.velocity.y, this.fallSpeedSeen);
+      if (incomingSpeed <= 0) continue;
+      // 直接使用实际落差而不是只反转入射速度：这样 elasticity=1 时，
+      // 在当前重力标定下能回到这次下落的起点高度。
+      const heightFromPosition =
+        this.airborneStartY === null ? 0 : Math.max(0, this.container.y - this.airborneStartY);
+      const heightFromSpeed = incomingSpeed ** 2 / (2 * JUMP_EFFECTIVE_GRAVITY * PLAYER_CONFIG.fallGravityMultiplier);
+      const height = Math.max(heightFromPosition, heightFromSpeed);
+      if (!this.pendingElasticBounce || elasticity > this.pendingElasticBounce.elasticity) {
+        // 先标记，保证 collisionstart 与下一次场景更新之间也不会误结算摔落伤害。
+        this.elasticBounceThisLanding = true;
+        this.pendingElasticBounce = { bodyId: other.id, speed: incomingSpeed, height, elasticity };
+      }
+    }
+  }
+
+  /** 缓存地面法线并在碰撞求解后施加一次材质反弹。 */
   private handleCollisionActive(event: Phaser.Physics.Matter.Events.CollisionActiveEvent): void {
+    let bouncePair: (typeof event.pairs)[number] | undefined;
     for (const pair of event.pairs) {
       if (pair.bodyA !== this.body && pair.bodyB !== this.body) continue;
       const normal = pair.collision && pair.collision.normal;
       if (!normal) continue;
-      let nx = normal.x;
-      let ny = normal.y;
-      // 统一为“朝上”的法线（屏幕坐标 y 向下，所以朝上的法线 ny < 0）
-      if (ny > 0) {
-        nx = -nx;
-        ny = -ny;
-      }
-      // 只采纳“地面型”接触（法线以垂直为主），忽略墙面
-      if (Math.abs(ny) > Math.abs(nx) * 1.2) {
+      // 统一为“从接触物体朝玩家”的法线（屏幕坐标朝上 ny < 0）。
+      // 保留法线原方向，以区分地面和从下方顶到的平台。
+      const nx = pair.bodyA === this.body ? normal.x : -normal.x;
+      const ny = pair.bodyA === this.body ? normal.y : -normal.y;
+      // 只采纳真正朝上的地面型接触，忽略墙面和头顶平台。
+      if (ny < 0 && Math.abs(ny) > Math.abs(nx) * 1.2) {
         this.groundNormal.x = nx;
         this.groundNormal.y = ny;
+        if (this.pendingElasticBounce) {
+          const other = pair.bodyA === this.body ? pair.bodyB : pair.bodyA;
+          if (other.id === this.pendingElasticBounce.bodyId) bouncePair = pair;
+        }
       }
     }
+
+    if (!bouncePair || !this.pendingElasticBounce) return;
+    const bounce = this.pendingElasticBounce;
+    this.pendingElasticBounce = null;
+    // 下落重力是普通重力的 fallGravityMultiplier 倍；速度按高度比例换算，
+    // 因而 elasticity=1 时能回到本次下落起点高度。
+    const launchSpeed = Math.sqrt(2 * JUMP_EFFECTIVE_GRAVITY * bounce.height * bounce.elasticity);
+    if (launchSpeed <= 0.01) return;
+    this.container.setVelocityY(-launchSpeed);
+    // 这次冲击已经被材质接管；下一次真正落地要重新记录自己的下落峰值。
+    this.fallSpeedSeen = 0;
+    this.jumpLockout = PLAYER_CONFIG.jumpLockout;
+    this.coyoteTimer = 0;
   }
 
   /**
@@ -1277,6 +1365,7 @@ export class Player extends Entity {
     const startY = this.feetY + 1;
     const endY = this.feetY + PLAYER_CONFIG.groundProbeDepth;
     const bodies = (this.scene.matter.world.localWorld as unknown as PhysicsWorldLike).bodies;
+    this.groundProbeBody = null;
     let hit = false;
     for (const dx of [-14, -7, 0, 7, 14]) {
       const results = this.scene.matter.query.ray(
@@ -1290,6 +1379,7 @@ export class Player extends Entity {
         const b = r.bodyB as unknown as MatterJS.BodyType;
         const target = a === this.body && b === this.body ? null : a === this.body ? b : a;
         if (target && target !== this.body && !target.isSensor) {
+          this.groundProbeBody = target.parent && target.parent !== target ? target.parent : target;
           hit = true;
           break;
         }
@@ -1297,6 +1387,29 @@ export class Player extends Entity {
       if (hit) break;
     }
     this.rayGrounded = hit;
+  }
+
+  /** 在碰撞事件之前预标记弹性落地，避免同一帧先结算摔落伤害。 */
+  private prepareElasticBounceFromGroundProbe(wasGrounded: boolean): void {
+    if (wasGrounded || !this.isGrounded || this.body.velocity.y < 0 || !this.groundProbeBody) return;
+    const materialId = (this.groundProbeBody.plugin as { materialId?: unknown } | undefined)?.materialId;
+    if (typeof materialId !== 'string') return;
+    const elasticity = getMaterial(materialId)?.elasticity ?? 0;
+    if (elasticity <= 0 || this.fallSpeedSeen <= 0) return;
+
+    const incomingSpeed = Math.max(this.body.velocity.y, this.fallSpeedSeen);
+    const heightFromPosition =
+      this.airborneStartY === null ? 0 : Math.max(0, this.container.y - this.airborneStartY);
+    const heightFromSpeed = incomingSpeed ** 2 / (2 * JUMP_EFFECTIVE_GRAVITY * PLAYER_CONFIG.fallGravityMultiplier);
+    this.elasticBounceThisLanding = true;
+    if (!this.pendingElasticBounce || elasticity > this.pendingElasticBounce.elasticity) {
+      this.pendingElasticBounce = {
+        bodyId: this.groundProbeBody.id,
+        speed: incomingSpeed,
+        height: Math.max(heightFromPosition, heightFromSpeed),
+        elasticity,
+      };
+    }
   }
 
   /**
@@ -1390,11 +1503,14 @@ export class Player extends Entity {
 
     // 落地冲击（spine-animation：冲击吸收 → 稳定恢复，而非弹一下就完）
     if (!wasGrounded && this.isGrounded) {
-      // ---- 摔落伤害：速度越高伤害越高 ----
+      // ---- 摔落伤害：速度越高伤害越高；弹性材质落地免除本次伤害 ----
       const impactSpeed = this.fallSpeedSeen;
+      const bounced = this.elasticBounceThisLanding;
+      this.elasticBounceThisLanding = false;
       this.fallSpeedSeen = 0;
       this.lastLandingSpeed = impactSpeed;
-      if (impactSpeed > PLAYER_CONFIG.fallSafeSpeed) {
+      this.airborneStartY = null;
+      if (!bounced && impactSpeed > PLAYER_CONFIG.fallSafeSpeed) {
         const fallDamage = (impactSpeed - PLAYER_CONFIG.fallSafeSpeed) * PLAYER_CONFIG.fallDamagePerSpeed;
         if (this.netControlled) {
           this.envDamageReporter?.(fallDamage, this);
@@ -1560,7 +1676,9 @@ export class Player extends Entity {
   override destroy(): void {
     super.destroy();
     // world 可能已在场景关闭时被置空（见 ImpactDamageSystem.destroy 的注释）
+    this.scene.matter?.world?.off('collisionstart', this.handleCollisionStart, this);
     this.scene.matter?.world?.off('collisionactive', this.handleCollisionActive, this);
+    this.scene.matter?.world?.off(Phaser.Physics.Matter.Events.BEFORE_UPDATE, this.applyFallGravity, this);
     this.scene.matter?.world?.remove(this.body);
     this.headAvatar?.destroy();
     this.nameLabel?.destroy();

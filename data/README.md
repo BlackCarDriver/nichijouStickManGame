@@ -100,7 +100,8 @@ npm run validate
       "density": 0.002,               // 密度（见下面的质量尺度）
       "friction": 0.4,                // 动摩擦 0~1
       "frictionStatic": 0.8,          // 静摩擦 0~1
-      "bounce": 0.1,                  // 物理反弹系数 0~1
+      "bounce": 0.1,                  // 物理反弹系数 0~1（物体碰撞）
+      "elasticity": 0,                 // 火柴人落地弹性 0~1；1 ≈ 反弹回原下落高度
 
       // ---- 破坏 ----
       "destructible": true,           // 是否可被破坏

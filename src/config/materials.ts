@@ -71,6 +71,8 @@ export interface MaterialJson {
   frictionStatic: number;
   /** 物理反弹系数（物体/玩家碰撞） */
   bounce: number;
+  /** 火柴人从上方落地时的弹性；0 = 不反弹，1 = 反弹回原下落高度 */
+  elasticity?: number;
   // ---- 破坏 ----
   destructible: boolean;
   /** 耐受度（HP，0 表示不可破坏） */
@@ -126,6 +128,7 @@ export interface MaterialConfig
     | 'color'
     | 'textureMode'
     | 'damageMultiplier'
+    | 'elasticity'
     | 'bulletBounce'
     | 'bulletPierce'
     | 'hardness'
@@ -136,6 +139,8 @@ export interface MaterialConfig
   > {
   id: string;
   opacity: number;
+  /** 火柴人落地弹性（0~1） */
+  elasticity: number;
   /** 解析后的颜色（Phaser number） */
   color: number;
   /** 原始 hex 字符串（编辑器显示/导出用） */
@@ -181,6 +186,7 @@ export function defaultMaterialJson(id: string, base: Partial<MaterialJson> = {}
     friction: 0.4,
     frictionStatic: 0.8,
     bounce: 0.1,
+    elasticity: 0,
     destructible: true,
     durability: 40,
     damageMultiplier: 1,
@@ -205,6 +211,7 @@ export function toMaterialConfig(id: string, def: MaterialJson): MaterialConfig 
     friction: def.friction ?? 0.4,
     frictionStatic: def.frictionStatic ?? 0.8,
     bounce: def.bounce ?? 0.1,
+    elasticity: Math.max(0, Math.min(1, def.elasticity ?? 0)),
     destructible: def.destructible ?? false,
     durability: def.durability ?? 0,
     damageMultiplier: def.damageMultiplier ?? 1,
@@ -254,6 +261,7 @@ export function materialToJson(m: MaterialConfig): MaterialJson {
     friction: m.friction,
     frictionStatic: m.frictionStatic,
     bounce: m.bounce,
+    ...(m.elasticity > 0 ? { elasticity: m.elasticity } : {}),
     destructible: m.destructible,
     durability: m.durability,
     damageMultiplier: m.damageMultiplier,

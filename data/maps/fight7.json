@@ -420,7 +420,7 @@
       "x": 2020.2989705255818,
       "y": 310.403586940203,
       "mode": "fixed",
-      "weapon": "dagger",
+      "weapon": "sniper",
       "respawnMs": 10000,
       "maxRespawns": 0
     },
@@ -428,7 +428,7 @@
       "x": 376.3826604477158,
       "y": 314.1704037313706,
       "mode": "fixed",
-      "weapon": "grenade",
+      "weapon": "sniper",
       "respawnMs": 10000,
       "maxRespawns": 0
     },

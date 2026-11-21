@@ -41,22 +41,21 @@
     },
     "wood": {
       "name": "木头-固定",
-      "color": "#8b5a2b",
-      "opacity": 1,
-      "texture": "textures/wood.png",
+      "color": "#75d5ff",
+      "opacity": 0.35,
       "textureMode": "tile",
       "fixed": true,
-      "density": 5,
+      "density": 10,
       "friction": 0.5,
       "frictionStatic": 0.5,
-      "bounce": 0.1,
-      "destructible": true,
+      "bounce": 0.2,
+      "destructible": false,
       "durability": 30,
       "damageMultiplier": 1,
       "hardness": 3,
       "stickable": true,
-      "bulletBounce": false,
-      "bulletPierce": true
+      "bulletBounce": true,
+      "bulletPierce": false
     },
     "plank": {
       "name": "厚木板-固定",
@@ -356,6 +355,26 @@
       "hardness": 20,
       "stickable": true,
       "bulletBounce": false,
+      "bulletPierce": false
+    },
+    "gless": {
+      "name": "弹性玻璃-固定",
+      "color": "#8fd0e8",
+      "opacity": 1,
+      "texture": "textures/ice.png",
+      "textureMode": "tile",
+      "fixed": true,
+      "density": 9,
+      "friction": 0.01,
+      "frictionStatic": 0.01,
+      "bounce": 0.1,
+      "elasticity": 0.1,
+      "destructible": true,
+      "durability": 100,
+      "damageMultiplier": 1,
+      "hardness": 10,
+      "stickable": true,
+      "bulletBounce": true,
       "bulletPierce": false
     }
   }

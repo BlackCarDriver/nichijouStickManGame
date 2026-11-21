@@ -587,7 +587,10 @@ export function validateMaterialsFile(
     if (isFiniteNumber(def.durability) && def.durability < 0) {
       issues.push(err(`${path}.durability`, '耐受度不能为负'));
     }
-    for (const key of ['friction', 'frictionStatic', 'bounce'] as const) {
+    if (def.elasticity !== undefined && !isFiniteNumber(def.elasticity)) {
+      issues.push(err(`${path}.elasticity`, '弹性必须是有限数字'));
+    }
+    for (const key of ['friction', 'frictionStatic', 'bounce', 'elasticity'] as const) {
       const v = def[key];
       if (isFiniteNumber(v) && (v < 0 || v > 1)) {
         issues.push(warn(`${path}.${key}`, `${v} 超出常规范围 0~1`));

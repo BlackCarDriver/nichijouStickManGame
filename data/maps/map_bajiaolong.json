@@ -1,34 +1,18 @@
 {
   "version": 1,
   "name": "map_bajiaolong",
-  "mode": "random",
+  "mode": "tdm",
   "lives": 1,
   "width": 2400,
   "height": 1200,
   "spawnPoints": [
     {
-      "x": 90.76023318060106,
-      "y": 300
+      "x": 168.30033746322647,
+      "y": 273.26203300599127
     },
     {
-      "x": 169.43115287062835,
-      "y": 300
-    },
-    {
-      "x": 2156.076554420492,
-      "y": 314.6836787601093
-    },
-    {
-      "x": 2225.5077072911204,
-      "y": 318.6709196900273
-    },
-    {
-      "x": 257.4056347304644,
-      "y": 299.9362046495902
-    },
-    {
-      "x": 2305.454597047954,
-      "y": 315.8851683692624
+      "x": 2235.9358828635313,
+      "y": 291.82099807465454
     }
   ],
   "weaponDropZones": [
@@ -96,17 +80,8 @@
     },
     {
       "type": "rect",
-      "x": 700,
-      "y": 640,
-      "w": 100,
-      "h": 500,
-      "material": "ice",
-      "id": "o13"
-    },
-    {
-      "type": "rect",
-      "x": 1500,
-      "y": 640,
+      "x": 1620,
+      "y": 600,
       "w": 100,
       "h": 500,
       "material": "ice",
@@ -123,48 +98,86 @@
     },
     {
       "type": "rect",
-      "x": 800,
+      "x": 660,
       "y": 1100,
-      "w": 700,
+      "w": 1060,
       "h": 40,
-      "material": "ground",
+      "material": "gless",
       "id": "o16"
+    },
+    {
+      "type": "rect",
+      "x": 660,
+      "y": 600,
+      "w": 100,
+      "h": 500,
+      "material": "ice",
+      "id": "o1"
+    },
+    {
+      "type": "rect",
+      "x": 810,
+      "y": 580,
+      "w": 780,
+      "h": 20,
+      "material": "plank_2",
+      "id": "o2"
+    },
+    {
+      "type": "rect",
+      "x": 1200,
+      "y": 600,
+      "w": 20,
+      "h": 20,
+      "material": "wood",
+      "id": "o3"
     }
   ],
   "prefabs": [],
-  "joints": [],
+  "joints": [
+    {
+      "id": "j4",
+      "type": "revolute",
+      "bodyA": "o2",
+      "anchor": {
+        "x": 1210.0431116802083,
+        "y": 612.176730605878
+      },
+      "bodyB": "o3"
+    }
+  ],
   "weapons": [
     {
-      "x": 1540,
-      "y": 560,
+      "x": 1668.342241571242,
+      "y": 554.6524066011982,
       "mode": "fixed",
       "weapon": "spear",
-      "respawnMs": 10000,
-      "maxRespawns": 0
+      "respawnMs": 5000,
+      "maxRespawns": 20
     },
     {
       "x": 1954.6198834096995,
-      "y": 401.4566710107923,
+      "y": 460.2801983976118,
       "mode": "fixed",
       "weapon": "dagger",
-      "respawnMs": 10000,
-      "maxRespawns": 0
+      "respawnMs": 5000,
+      "maxRespawns": 20
     },
     {
       "x": 447.97448185983615,
       "y": 457.3418393800547,
       "mode": "fixed",
       "weapon": "spear",
-      "respawnMs": 10000,
-      "maxRespawns": 0
+      "respawnMs": 50000,
+      "maxRespawns": 20
     },
     {
-      "x": 758.6071243396175,
-      "y": 609.2397668193989,
+      "x": 707.804987051001,
+      "y": 571.8066130277866,
       "mode": "fixed",
       "weapon": "dagger",
-      "respawnMs": 10000,
-      "maxRespawns": 0
+      "respawnMs": 5000,
+      "maxRespawns": 20
     }
   ]
 }

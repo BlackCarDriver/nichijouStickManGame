@@ -395,6 +395,7 @@ function createObject(
     angle: angleRad,
     label: obj.material,
     collisionFilter: { category, mask: 0xffff },
+    plugin: { materialId: obj.material },
   };
 
   let visual: Phaser.GameObjects.GameObject;
@@ -730,6 +731,7 @@ function buildCompoundPrefab(
     label: `weld:${instId}`,
     collisionFilter: { group: 0, category: COLLISION_CATEGORY.default, mask: 0xffff },
   });
+  compound.plugin = { materialId: primary.material };
   scene.matter.world.add(compound);
 
   // setStatic 会把摩擦力重置，必须重新应用材质参数

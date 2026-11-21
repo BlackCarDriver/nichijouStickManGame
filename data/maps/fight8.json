@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "name": "fight8",
+  "mode": "tdm",
+  "lives": 5,
+  "width": 2400,
+  "height": 1200,
+  "spawnPoints": [
+    {
+      "x": 837.1657517460253,
+      "y": 767.1871762683
+    },
+    {
+      "x": 1754.010703655119,
+      "y": 788.1283405892161
+    },
+    {
+      "x": 525.6149610203163,
+      "y": 583.9786271138336
+    },
+    {
+      "x": 2022.6737966994006,
+      "y": 586.2032145389435
+    }
+  ],
+  "weaponDropZones": [
+    {
+      "x": 200,
+      "y": 80,
+      "w": 2000,
+      "h": 100
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "type": "rect",
+      "x": 0,
+      "y": 1120,
+      "w": 2400,
+      "h": 80,
+      "material": "hotGround"
+    },
+    {
+      "id": "wall_left",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "id": "wall_right",
+      "type": "rect",
+      "x": 2360,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "type": "rect",
+      "x": 580,
+      "y": 860,
+      "w": 460,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o1",
+      "angle": 7,
+      "fixed": "true"
+    },
+    {
+      "type": "rect",
+      "x": 1420,
+      "y": 860,
+      "w": 480,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o4",
+      "angle": -5,
+      "fixed": "true"
+    },
+    {
+      "type": "rect",
+      "x": 980,
+      "y": 860,
+      "w": 480,
+      "h": 20,
+      "material": "cardboard_2",
+      "id": "o5"
+    },
+    {
+      "type": "rect",
+      "x": 340,
+      "y": 660,
+      "w": 400,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o6",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1700,
+      "y": 640,
+      "w": 400,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o7",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 660,
+      "y": 420,
+      "w": 400,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o8",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1460,
+      "y": 440,
+      "w": 400,
+      "h": 40,
+      "material": "ground_2",
+      "id": "o9",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1480,
+      "y": 800,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o10"
+    },
+    {
+      "type": "rect",
+      "x": 900,
+      "y": 820,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o11"
+    },
+    {
+      "type": "rect",
+      "x": 1400,
+      "y": 780,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o12"
+    },
+    {
+      "type": "rect",
+      "x": 980,
+      "y": 780,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o13"
+    },
+    {
+      "type": "rect",
+      "x": 1700,
+      "y": 560,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o14"
+    },
+    {
+      "type": "rect",
+      "x": 680,
+      "y": 580,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o15"
+    },
+    {
+      "type": "rect",
+      "x": 1200,
+      "y": 780,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o16"
+    },
+    {
+      "type": "rect",
+      "x": 1460,
+      "y": 360,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o17"
+    },
+    {
+      "type": "rect",
+      "x": 1000,
+      "y": 360,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o18"
+    },
+    {
+      "type": "rect",
+      "x": 920,
+      "y": 360,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o2"
+    },
+    {
+      "type": "rect",
+      "x": 960,
+      "y": 280,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o3"
+    },
+    {
+      "type": "rect",
+      "x": 1540,
+      "y": 360,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o19"
+    },
+    {
+      "type": "rect",
+      "x": 1500,
+      "y": 280,
+      "w": 60,
+      "h": 60,
+      "material": "tntbox",
+      "id": "o20"
+    }
+  ],
+  "prefabs": [
+    {
+      "id": "p1",
+      "ref": "ads",
+      "x": 1160,
+      "y": 180
+    }
+  ],
+  "joints": [],
+  "weapons": [
+    {
+      "x": 1616.042745772333,
+      "y": 550.1604171305017,
+      "mode": "fixed",
+      "weapon": "spear",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": false
+    },
+    {
+      "x": 908.7700435352945,
+      "y": 115.61497823235277,
+      "mode": "fixed",
+      "weapon": "spear",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": true
+    },
+    {
+      "x": 925.561494380828,
+      "y": 540.7486534370923,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": false
+    },
+    {
+      "x": 1552.513345144827,
+      "y": 100.85562114014135,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": true
+    },
+    {
+      "x": 1240,
+      "y": -40,
+      "mode": "fixed",
+      "weapon": "ak47",
+      "respawnMs": 10000,
+      "maxRespawns": 1
+    },
+    {
+      "x": 622.0320937533218,
+      "y": 590.1604171305021,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": false
+    },
+    {
+      "x": 1925.4545094657433,
+      "y": 591.4438402346959,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 2000,
+      "maxRespawns": 100,
+      "fromSky": false
+    }
+  ]
+}

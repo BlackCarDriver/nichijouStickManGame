@@ -2198,7 +2198,8 @@ function materialForm(): HTMLElement {
     ]),
     h('div', { class: 'ed-grid2' }, [
       field('密度', numberInput(mat.density, (v) => upd({ density: Math.max(0.0001, v) }), 0.001)),
-      field('反弹', numberInput(mat.bounce, (v) => upd({ bounce: clamp01(v) }), 0.01)),
+      field('物体反弹', numberInput(mat.bounce, (v) => upd({ bounce: clamp01(v) }), 0.01)),
+      field('火柴人弹性', numberInput(mat.elasticity, (v) => upd({ elasticity: clamp01(v) }), 0.01)),
     ]),
     h('div', { class: 'ed-grid2' }, [
       field('动摩擦', numberInput(mat.friction, (v) => upd({ friction: clamp01(v) }), 0.01)),
