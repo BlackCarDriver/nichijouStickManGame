@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "name": "map_bajiaolong",
+  "name": "bajiaolong",
   "mode": "tdm",
   "lives": 1,
   "width": 2400,
@@ -75,7 +75,7 @@
       "y": 500,
       "w": 100,
       "h": 640,
-      "material": "ice",
+      "material": "wall_2",
       "id": "o12"
     },
     {
@@ -84,7 +84,7 @@
       "y": 600,
       "w": 100,
       "h": 500,
-      "material": "ice",
+      "material": "wall_2",
       "id": "o14"
     },
     {
@@ -93,7 +93,7 @@
       "y": 500,
       "w": 100,
       "h": 640,
-      "material": "ice",
+      "material": "wall_2",
       "id": "o15"
     },
     {
@@ -111,7 +111,7 @@
       "y": 600,
       "w": 100,
       "h": 500,
-      "material": "ice",
+      "material": "wall_2",
       "id": "o1"
     },
     {

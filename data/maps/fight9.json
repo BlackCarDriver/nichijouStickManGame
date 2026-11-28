@@ -1,0 +1,461 @@
+{
+  "version": 2,
+  "name": "fight9",
+  "mode": "random",
+  "lives": 1,
+  "width": 2400,
+  "height": 1200,
+  "spawnPoints": [
+    {
+      "x": 176.67060600874288,
+      "y": 996.1300005865166
+    },
+    {
+      "x": 311.8096705901746,
+      "y": 1004.5720564615656
+    },
+    {
+      "x": 151.470658023051,
+      "y": 669.539925848326
+    },
+    {
+      "x": 1900,
+      "y": 1000
+    },
+    {
+      "x": 2020,
+      "y": 1000
+    },
+    {
+      "x": 2198.939978550487,
+      "y": 492.01480709105954
+    },
+    {
+      "x": 2135.759914201947,
+      "y": 188.9854196666796
+    },
+    {
+      "x": 227.89750804356754,
+      "y": 121.08030521213072
+    }
+  ],
+  "weaponDropZones": [
+    {
+      "x": 200,
+      "y": 80,
+      "w": 2000,
+      "h": 100
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "type": "rect",
+      "x": 40,
+      "y": 1040,
+      "w": 1160,
+      "h": 80,
+      "material": "ground"
+    },
+    {
+      "id": "wall_left",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "id": "wall_right",
+      "type": "rect",
+      "x": 2360,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "type": "rect",
+      "x": 40,
+      "y": 1120,
+      "w": 2320,
+      "h": 80,
+      "material": "hotGround",
+      "id": "o1"
+    },
+    {
+      "id": "o3",
+      "type": "rect",
+      "x": 1580,
+      "y": 1040,
+      "w": 780,
+      "h": 80,
+      "material": "ground"
+    },
+    {
+      "id": "o4",
+      "type": "rect",
+      "x": 1260,
+      "y": 1040,
+      "w": 260,
+      "h": 80,
+      "material": "ground"
+    },
+    {
+      "type": "rect",
+      "x": 40,
+      "y": 700,
+      "w": 300,
+      "h": 40,
+      "material": "wall",
+      "id": "o5"
+    },
+    {
+      "type": "rect",
+      "x": 320,
+      "y": 760,
+      "w": 260,
+      "h": 40,
+      "material": "ice",
+      "id": "o7",
+      "angle": 29
+    },
+    {
+      "type": "rect",
+      "x": 560,
+      "y": 820,
+      "w": 280,
+      "h": 40,
+      "material": "wall",
+      "id": "o8"
+    },
+    {
+      "type": "circle",
+      "x": 100,
+      "y": 240,
+      "radius": 60,
+      "material": "wood_2",
+      "id": "o10"
+    },
+    {
+      "type": "circle",
+      "x": 220,
+      "y": 240,
+      "radius": 60,
+      "material": "wood_2",
+      "id": "o11"
+    },
+    {
+      "type": "circle",
+      "x": 340,
+      "y": 240,
+      "radius": 60,
+      "material": "wood_2",
+      "id": "o12"
+    },
+    {
+      "type": "rect",
+      "x": 900,
+      "y": 640,
+      "w": 740,
+      "h": 60,
+      "material": "wall",
+      "id": "o14"
+    },
+    {
+      "type": "rect",
+      "x": 1120,
+      "y": 500,
+      "w": 80,
+      "h": 140,
+      "material": "gless",
+      "id": "o15"
+    },
+    {
+      "type": "rect",
+      "x": 1300,
+      "y": 500,
+      "w": 80,
+      "h": 140,
+      "material": "gless",
+      "id": "o17"
+    },
+    {
+      "type": "rect",
+      "x": 560,
+      "y": 540,
+      "w": 220,
+      "h": 60,
+      "material": "wall",
+      "id": "o18"
+    },
+    {
+      "type": "rect",
+      "x": 1200,
+      "y": 580,
+      "w": 100,
+      "h": 60,
+      "material": "hotGround",
+      "id": "o20"
+    },
+    {
+      "type": "rect",
+      "x": 1040,
+      "y": 560,
+      "w": 80,
+      "h": 80,
+      "material": "wood_2",
+      "id": "o22"
+    },
+    {
+      "type": "rect",
+      "x": 1380,
+      "y": 560,
+      "w": 80,
+      "h": 80,
+      "material": "wood_2",
+      "id": "o23"
+    },
+    {
+      "type": "rect",
+      "x": 1740,
+      "y": 820,
+      "w": 620,
+      "h": 40,
+      "material": "wall",
+      "id": "o24"
+    },
+    {
+      "type": "rect",
+      "x": 2060,
+      "y": 520,
+      "w": 300,
+      "h": 40,
+      "material": "wall",
+      "id": "o25"
+    },
+    {
+      "type": "rect",
+      "x": 1800,
+      "y": 580,
+      "w": 300,
+      "h": 40,
+      "material": "wall",
+      "id": "o27",
+      "angle": 153
+    },
+    {
+      "type": "rect",
+      "x": 620,
+      "y": 180,
+      "w": 200,
+      "h": 40,
+      "material": "metal",
+      "id": "o30"
+    },
+    {
+      "type": "rect",
+      "x": 1320,
+      "y": 180,
+      "w": 180,
+      "h": 40,
+      "material": "metal",
+      "id": "o31"
+    },
+    {
+      "type": "rect",
+      "x": 1880,
+      "y": 280,
+      "w": 480,
+      "h": 40,
+      "material": "wall",
+      "id": "o35"
+    },
+    {
+      "type": "rect",
+      "x": 1580,
+      "y": 380,
+      "w": 220,
+      "h": 60,
+      "material": "wall",
+      "id": "o37"
+    },
+    {
+      "type": "rect",
+      "x": 1020,
+      "y": 840,
+      "w": 540,
+      "h": 40,
+      "material": "wall",
+      "id": "o38"
+    }
+  ],
+  "prefabs": [
+    {
+      "id": "p9",
+      "ref": "hanging_platform",
+      "x": 300,
+      "y": 400
+    },
+    {
+      "id": "p13",
+      "ref": "table_wood",
+      "x": 2140,
+      "y": 780
+    },
+    {
+      "id": "p34",
+      "ref": "bridge1",
+      "x": 940,
+      "y": 180
+    },
+    {
+      "id": "p36",
+      "ref": "table_wood",
+      "x": 1020,
+      "y": 1000
+    },
+    {
+      "id": "p40",
+      "ref": "table_wood",
+      "x": 1260,
+      "y": 800
+    },
+    {
+      "id": "p41",
+      "ref": "table_wood",
+      "x": 2020,
+      "y": 240
+    },
+    {
+      "id": "p42",
+      "ref": "table_wood",
+      "x": 2240,
+      "y": 240
+    }
+  ],
+  "joints": [],
+  "weapons": [
+    {
+      "x": 220,
+      "y": 438.44526706061436,
+      "mode": "fixed",
+      "weapon": "pistol",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 1260,
+      "y": 760,
+      "mode": "fixed",
+      "weapon": "pistol",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 297.36749731881105,
+      "y": 437.36496184848363,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 366.8374865940541,
+      "y": 440,
+      "mode": "fixed",
+      "item": "medkit",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 707.8975080435675,
+      "y": 151.6204578181961,
+      "mode": "fixed",
+      "weapon": "ak47",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 1380,
+      "y": 147.905114454549,
+      "mode": "fixed",
+      "weapon": "laser",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 1160,
+      "y": 475.8102289090979,
+      "mode": "fixed",
+      "weapon": "grenade",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 97.80975333059791,
+      "y": 152.094885545451,
+      "mode": "fixed",
+      "item": "armor",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 660,
+      "y": 783.7153433636472,
+      "mode": "fixed",
+      "weapon": "sniper",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 2330.5300107247567,
+      "y": 255.81022890909787,
+      "mode": "fixed",
+      "weapon": "rocket",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 1683.6925241307026,
+      "y": 1013.1751907575817,
+      "mode": "fixed",
+      "weapon": "pistol",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 1518.4275187683238,
+      "y": 621.0803052121305,
+      "mode": "fixed",
+      "weapon": "shotgun",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 574.2225348554591,
+      "y": 1014.2554959697127,
+      "mode": "fixed",
+      "weapon": "dagger",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 282.6325026811892,
+      "y": 681.080305212131,
+      "mode": "fixed",
+      "weapon": "machinegun",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    },
+    {
+      "x": 2286.837486594054,
+      "y": 791.6204578181962,
+      "mode": "fixed",
+      "weapon": "ak47",
+      "respawnMs": 10000,
+      "maxRespawns": 0
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "name": "juji",
+  "mode": "random",
+  "lives": 1,
+  "width": 2400,
+  "height": 1200,
+  "spawnPoints": [
+    {
+      "x": 217.21240947119134,
+      "y": 312.4527756472968
+    },
+    {
+      "x": 2177.6174075246545,
+      "y": 337.8337048929145
+    },
+    {
+      "x": 200,
+      "y": 1120
+    },
+    {
+      "x": 2240,
+      "y": 1120
+    }
+  ],
+  "weaponDropZones": [
+    {
+      "x": 200,
+      "y": 80,
+      "w": 2000,
+      "h": 100
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "type": "rect",
+      "x": 40,
+      "y": 1160,
+      "w": 960,
+      "h": 40,
+      "material": "ground_2"
+    },
+    {
+      "id": "wall_left",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "id": "wall_right",
+      "type": "rect",
+      "x": 2360,
+      "y": 0,
+      "w": 40,
+      "h": 1200,
+      "material": "wall"
+    },
+    {
+      "type": "rect",
+      "x": 120,
+      "y": 840,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o1",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 460,
+      "y": 740,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o2",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 580,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o3",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 460,
+      "y": 440,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o4",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 560,
+      "y": 260,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o5",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 640,
+      "y": 1060,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o6",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 120,
+      "y": 360,
+      "w": 240,
+      "h": 20,
+      "material": "wall",
+      "id": "o7",
+      "oneWay": true
+    },
+    {
+      "id": "o8",
+      "type": "rect",
+      "x": 1400,
+      "y": 1160,
+      "w": 960,
+      "h": 40,
+      "material": "ground_2"
+    },
+    {
+      "id": "o9",
+      "type": "rect",
+      "x": 10,
+      "y": 1200,
+      "w": 2380,
+      "h": 40,
+      "material": "hotGround"
+    },
+    {
+      "type": "rect",
+      "x": 2020,
+      "y": 380,
+      "w": 240,
+      "h": 20,
+      "material": "wall",
+      "id": "o10",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1220,
+      "y": 580,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o11",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 2060,
+      "y": 660,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o13",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 760,
+      "y": 580,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o14",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1020,
+      "y": 100,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o15",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 900,
+      "y": 860,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o16",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1600,
+      "y": 1040,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o17",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1320,
+      "y": 880,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o18",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1660,
+      "y": 480,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o19",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1920,
+      "y": 900,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o20",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1360,
+      "y": 260,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o21",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1560,
+      "y": 682,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o22",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 1020,
+      "y": 420,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o23",
+      "oneWay": true
+    },
+    {
+      "type": "rect",
+      "x": 400,
+      "y": 940,
+      "w": 240,
+      "h": 20,
+      "material": "wood",
+      "id": "o26",
+      "oneWay": true
+    }
+  ],
+  "prefabs": [
+    {
+      "id": "p1",
+      "ref": "ads",
+      "x": 380,
+      "y": 160
+    },
+    {
+      "id": "p2",
+      "ref": "ads",
+      "x": 1840,
+      "y": 180
+    },
+    {
+      "id": "p24",
+      "ref": "table_wood",
+      "x": 240,
+      "y": 800
+    },
+    {
+      "id": "p25",
+      "ref": "table_wood",
+      "x": 1680,
+      "y": 640
+    },
+    {
+      "id": "p27",
+      "ref": "boxs",
+      "x": 820,
+      "y": 460
+    },
+    {
+      "id": "p28",
+      "ref": "boxs",
+      "x": 1380,
+      "y": 760
+    },
+    {
+      "id": "p29",
+      "ref": "boxs",
+      "x": 1280,
+      "y": 460
+    },
+    {
+      "id": "p30",
+      "ref": "boxs",
+      "x": 960,
+      "y": 740
+    },
+    {
+      "id": "p3",
+      "ref": "diaoqiu",
+      "x": 1160,
+      "y": 200
+    },
+    {
+      "id": "p4",
+      "ref": "diaoqiu",
+      "x": 780,
+      "y": 360
+    },
+    {
+      "id": "p5",
+      "ref": "diaoqiu",
+      "x": 600,
+      "y": 540
+    },
+    {
+      "id": "p6",
+      "ref": "diaoqiu",
+      "x": 700,
+      "y": 840
+    },
+    {
+      "id": "p7",
+      "ref": "diaoqiu",
+      "x": 1540,
+      "y": 360
+    },
+    {
+      "id": "p8",
+      "ref": "diaoqiu",
+      "x": 1740,
+      "y": 780
+    }
+  ],
+  "joints": [],
+  "weapons": [
+    {
+      "x": 316.26551872759126,
+      "y": 329.5617709899784,
+      "mode": "fixed",
+      "weapon": "sniper",
+      "respawnMs": 10000,
+      "maxRespawns": 10
+    },
+    {
+      "x": 2088.9582936663373,
+      "y": 352.14686357838355,
+      "mode": "fixed",
+      "weapon": "sniper",
+      "respawnMs": 10000,
+      "maxRespawns": 10
+    },
+    {
+      "x": 300.07422248991804,
+      "y": 1125.0895475115472,
+      "mode": "fixed",
+      "weapon": "sniper",
+      "respawnMs": 10000,
+      "maxRespawns": 10
+    },
+    {
+      "x": 2139.9794047272007,
+      "y": 1126.9938993927108,
+      "mode": "fixed",
+      "weapon": "sniper",
+      "respawnMs": 10000,
+      "maxRespawns": 10
+    }
+  ]
+}

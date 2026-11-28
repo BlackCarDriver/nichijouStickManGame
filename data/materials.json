@@ -41,20 +41,21 @@
     },
     "wood": {
       "name": "木头-固定",
-      "color": "#75d5ff",
-      "opacity": 0.35,
+      "color": "#935100",
+      "opacity": 1,
+      "texture": "textures/wood.png",
       "textureMode": "tile",
       "fixed": true,
       "density": 10,
       "friction": 0.5,
       "frictionStatic": 0.5,
-      "bounce": 0.2,
-      "destructible": false,
-      "durability": 30,
+      "bounce": 0,
+      "destructible": true,
+      "durability": 200,
       "damageMultiplier": 1,
       "hardness": 3,
       "stickable": true,
-      "bulletBounce": true,
+      "bulletBounce": false,
       "bulletPierce": false
     },
     "plank": {
@@ -376,6 +377,35 @@
       "stickable": true,
       "bulletBounce": true,
       "bulletPierce": false
+    },
+    "fantanboli": {
+      "name": "反弹玻璃",
+      "color": "#0096ff",
+      "opacity": 0.4,
+      "texture": "textures/gress.png",
+      "textureMode": "tile",
+      "fixed": false,
+      "density": 0.9,
+      "friction": 0.6,
+      "frictionStatic": 0.8,
+      "bounce": 0.1,
+      "destructible": true,
+      "durability": 300,
+      "damageMultiplier": 1,
+      "hardness": 20,
+      "bulletBounce": true,
+      "bulletPierce": false,
+      "glow": {
+        "color": "#009192",
+        "brightness": 1,
+        "radius": 30,
+        "mode": "constant"
+      },
+      "explosive": {
+        "damage": 40,
+        "radius": 120,
+        "knockback": 12
+      }
     }
   }
 }
